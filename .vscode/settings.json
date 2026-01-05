@@ -1,0 +1,17 @@
+{
+  "typescript.tsdk": "frontend/node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "typescript.validate.enable": false,
+  "[typescript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features",
+    "editor.formatOnSave": false
+  },
+  "search.exclude": {
+    "node_modules": true,
+    "dist": true
+  },
+  "files.exclude": {
+    "**/*.js.map": true,
+    "**/*.css.map": true
+  }
+}

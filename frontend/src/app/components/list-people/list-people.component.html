@@ -1,0 +1,39 @@
+<div class="list-container">
+  <h2>People List</h2>
+
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    Loading...
+  </div>
+
+  <div *ngIf="!loading && people.length === 0 && !error" class="no-data">
+    No people found. <a routerLink="/create">Add a new person</a>
+  </div>
+
+  <table *ngIf="!loading && people.length > 0" class="people-table">
+    <thead>
+      <tr>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let person of people">
+        <td>{{ person.firstName }}</td>
+        <td>{{ person.lastName }}</td>
+        <td>{{ person.email }}</td>
+        <td>{{ person.phone || '-' }}</td>
+        <td class="actions">
+          <button (click)="editPerson(person.id)" class="btn btn-edit">Edit</button>
+          <button (click)="deletePerson(person.id)" class="btn btn-delete">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

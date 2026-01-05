@@ -1,0 +1,13 @@
+<div class="container">
+  <nav class="navbar">
+    <h1>{{ title }}</h1>
+    <ul>
+      <li><a routerLink="/list" routerLinkActive="active">List People</a></li>
+      <li><a routerLink="/create" routerLinkActive="active">Add Person</a></li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
